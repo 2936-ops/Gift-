@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merry Christmas 🎄</title>
+<meta name="claude:search" content="An English Christmas and New Year greeting card. A message sits over falling festive emojis, and a gift box opens to reveal a wish.">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Amiri&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--bg:#1d130c;--deep:#3a1c1d;--ink:#f6ecdf;--gold:#d6a84b;--red:#b02f50}
+body{margin:0;min-height:100vh;background:linear-gradient(var(--bg),var(--deep));color:var(--ink);font:1.3rem/2.1 Amiri,serif;text-align:center;overflow-x:hidden}
+main{position:relative;z-index:1;max-width:30rem;margin:auto;padding:3rem 1.5rem}
+.pill{display:inline-block;border:1px solid var(--gold);border-radius:99px;padding:0 1.5rem;color:var(--gold)}
+.card{margin-top:2rem;padding:1.5rem 1.25rem;border:1px solid var(--gold);border-top:4px solid var(--red);border-radius:2rem;background:#ffffff0d}
+.g{color:var(--gold)}
+h1{font:700 2.4rem/1.7 'Aref Ruqaa',serif;color:var(--gold);margin:.5rem 0 1.5rem}
+button{display:block;margin:2.5rem auto;background:none;border:0;color:var(--ink);font:700 1.3rem Amiri,serif;cursor:pointer}
+button span{display:block;font-size:6rem;line-height:1.4;animation:wob 2s ease-in-out infinite}
+@keyframes wob{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(-9deg)}90%{transform:rotate(9deg)}}
+#msg{display:none;margin-top:2.5rem;padding:2rem 1.25rem;border:2px solid var(--gold);border-radius:8rem 8rem 1rem 1rem;background:var(--red);font:700 1.6rem/2 'Aref Ruqaa',serif}
+.f{z-index:0;opacity:.55;color:#d98a9c;position:fixed;top:-3rem;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(300deg)}}
+@media(prefers-reduced-motion:reduce){.f{display:none}button span{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="pill">Christmas 2026 · New Year</div>
+<div class="card">
+<h1>Merry Christmas, my beautiful little one 🎄</h1>
+<p>In this lovely month, which is so much like you with its warmth and light, I wanted to tell you something from my heart.</p>
+<p>2026 was a boring year for me, until I met you. Then it had something sweet in it, worth remembering.</p>
+<p>I hope your last days of the year are happy, and that 2027 is a sweet year for you, full of laughter, health and dreams that come true.</p>
+<p class="g">And by the way, you are beautiful… your heart even more than your face, and your smile is prettier than all the Christmas lights.</p>
+<p>Happy holidays and happy new year, gorgeous ✨</p>
+<button id="b"><span>🎁</span>Open your gift</button>
+<div id="msg" aria-live="polite">Happy New Year, sweetest little one, and may all your wishes come true 🎁</div>
+</div>
+</main>
+<script>
+function drop(c,delay){const s=document.createElement('span');s.className='f';s.textContent=c;s.style.left=Math.random()*95+'vw';s.style.animationDuration=4+Math.random()*4+'s';s.style.animationDelay=delay+'s';document.body.appendChild(s);s.onanimationend=()=>s.remove()}
+setInterval(()=>drop(['❄','🎄','✨','💖','🎀','⭐','♥'][Math.random()*7|0],0),350);
+document.getElementById('b').onclick=function(){this.style.display='none';const m=document.getElementById('msg');m.style.display='block';m.scrollIntoView({behavior:'smooth',block:'center'});for(let i=0;i<50;i++)drop(['✨','💖','🎀','⭐'][i%4],Math.random()*2)};
+</script>
+</body>
+</html>
